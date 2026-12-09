@@ -10,7 +10,7 @@ Open this folder in VS Code. Use Python 3.12 and install the pinned dependencies
 python main.py --data "$env:USERPROFILE/Downloads/customer-churn-prediction5.zip"
 ```
 
-The script prints five-fold validation ROC AUC and saves `outputs/churn_regularized_ensemble.csv`. Upload that exact file through **Submit Prediction** on the [competition Submissions page](https://www.kaggle.com/competitions/customer-churn-prediction5/submissions). Record the actual Kaggle score separately from the local validation score. Keep the competition data and generated CSVs local.
+Get the original ZIP from the [competition Data tab](https://www.kaggle.com/competitions/customer-churn-prediction5/data). The script prints five-fold validation ROC AUC and saves `outputs/churn_regularized_ensemble.csv`. Upload that exact file through **Submit Prediction** on the [competition Submissions page](https://www.kaggle.com/competitions/customer-churn-prediction5/submissions). Record the actual Kaggle score separately from the local validation score. Keep the competition data and predictions local.
 
 ## See the models and their results
 
@@ -19,3 +19,27 @@ The script prints five-fold validation ROC AUC and saves `outputs/churn_regulari
 - `outputs/validation_metrics.csv` includes classification metrics and each confusion matrix as four counts at a 0.50 threshold. `outputs/validation_roc.png` puts the three ROC curves on one chart.
 
 Add `--compare-only` to the command above to see the course models without retraining the Kaggle ensemble.
+
+## Project structure
+
+| Path | Purpose |
+| --- | --- |
+| `data/raw/` and `data/processed/` | Instructions for local data and how model inputs are prepared |
+| `notebooks/` | Exploratory analysis on the training split |
+| `src/data/` | ZIP loading and the fixed 70/30 split |
+| `src/features/` | Numeric cleanup and one-hot encoding |
+| `src/models/` | Course model comparison and the separate Kaggle ensemble |
+| `src/visualization/` | Combined ROC chart |
+| `reports/` | Example aggregate validation results |
+
+The model comparison uses a fixed stratified split with seed 123. k-NN chooses its neighbor count by three-fold cross-validation within the training sample. Each fold fits its own imputer and scaler. All three models use the same untouched 30% validation rows. Confusion matrices use a probability threshold of 0.50.
+
+## Reference results
+
+| Model | 30% validation ROC AUC |
+| --- | ---: |
+| Support-call baseline | 0.74635 |
+| k-NN (k=31) | 0.89426 |
+| Decision tree | 0.90860 |
+
+See the [metrics and confusion matrix counts](reports/validation_metrics.csv) and the [combined ROC chart](reports/validation_roc.png). The separate Kaggle ensemble achieved **0.95019** pooled out-of-fold ROC AUC and produced 133,776 test predictions. These are local results.
