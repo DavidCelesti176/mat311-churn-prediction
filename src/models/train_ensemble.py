@@ -27,7 +27,15 @@ def train_ensemble(train, test):
         validation_members = []
         test_members = []
         for matrix, leaves in [(features, 31), (engineered, 15), (engineered, 31)]:
-            model = HistGradientBoostingClassifier(max_leaf_nodes=leaves, max_iter=160, min_samples_leaf=80, l2_regularization=5, early_stopping=False, random_state=603)
+            model = HistGradientBoostingClassifier(
+                categorical_features="from_dtype",
+                max_leaf_nodes=leaves,
+                max_iter=160,
+                min_samples_leaf=80,
+                l2_regularization=5,
+                early_stopping=False,
+                random_state=603,
+            )
             model.fit(matrix.iloc[fit], y.iloc[fit])
             validation_members.append(model.predict_proba(matrix.iloc[valid])[:, 1])
             test_members.append(model.predict_proba(matrix.iloc[len(train):])[:, 1])

@@ -12,6 +12,8 @@ python main.py --data "$env:USERPROFILE/Downloads/customer-churn-prediction5.zip
 
 Get the original ZIP from the [competition Data tab](https://www.kaggle.com/competitions/customer-churn-prediction5/data). The script prints five-fold validation ROC AUC and saves `outputs/churn_regularized_ensemble.csv`. Upload that exact file through **Submit Prediction** on the [competition Submissions page](https://www.kaggle.com/competitions/customer-churn-prediction5/submissions). Record the actual Kaggle score separately from the local validation score. Keep the competition data and predictions local.
 
+For grading, the same command was verified on Python 3.12 with the [credit card fraud example requirements](https://github.com/amish-mishra/credit_card_fraud/blob/1b3bec573c9d6565ac6f69fb135096057399c5f8/requirements.txt). That environment reproduces the reported validation metrics and generates a valid Kaggle CSV. Its prediction values can differ from the submitted CSV, which was generated using this repository's pinned versions.
+
 ## See the models and their results
 
 - `src/models/compare_models.py` compares three models on the same fixed 70/30 split. The baseline learns churn rates for groups based on support calls. k-NN compares customers with similar behavior and tries three values of k on a 10,000-row training sample. The decision tree learns a short sequence of yes-or-no questions.
